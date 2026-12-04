@@ -98,25 +98,25 @@
       margin: 0 0 0.65rem 0.2rem;
     }
 
-    /* Streamlined Collapsible Sections */
+    /* Variation 3C Collapsible Sections */
     details.cv-section {
       background-color: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 8px;
+      border-radius: 9px;
       margin-bottom: 0.55rem;
-      transition: border-color 0.15s ease;
+      transition: border-color 0.2s ease;
     }
 
     details.cv-section[open] {
-      border-color: #cfc9bd;
+      border-color: #c9c1b2;
     }
 
     summary.section-toggle {
       list-style: none;
       cursor: pointer;
-      padding: 0.85rem 1.15rem;
+      padding: 0.9rem 1.2rem;
       font-family: var(--font-sans);
-      font-size: 1.02rem;
+      font-size: 1.03rem;
       font-weight: 600;
       letter-spacing: -0.015em;
       color: var(--primary);
@@ -124,17 +124,11 @@
       justify-content: space-between;
       align-items: center;
       user-select: none;
-      border-radius: 8px;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      border-radius: 9px;
     }
 
     summary.section-toggle::-webkit-details-marker {
       display: none;
-    }
-
-    summary.section-toggle:hover {
-      background-color: #f6f4ef;
-      color: var(--accent);
     }
 
     summary.section-toggle:focus-visible {
@@ -142,31 +136,90 @@
       outline-offset: 2px;
     }
 
-    /* Subtle Chevron Indicator */
-    .chevron {
-      display: inline-block;
-      width: 0.45rem;
-      height: 0.45rem;
-      border-right: 1.5px solid var(--text-muted);
-      border-bottom: 1.5px solid var(--text-muted);
-      transform: rotate(45deg);
-      transition: transform 0.18s ease, border-color 0.18s ease;
-      margin-right: 0.25rem;
-      margin-top: -2px;
+    .section-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .section-diamond {
+      font-size: 0.6rem;
+      color: #c4bdb0;
+      transition: color 0.2s ease, transform 0.25s ease;
       flex-shrink: 0;
     }
 
-    summary.section-toggle:hover .chevron {
-      border-color: var(--accent);
+    summary.section-toggle:hover .section-diamond,
+    details.cv-section[open] > summary.section-toggle .section-diamond {
+      color: var(--accent);
+      transform: rotate(45deg);
     }
 
-    details[open] > summary.section-toggle .chevron {
-      transform: rotate(-135deg);
-      margin-top: 2px;
+    .section-label {
+      position: relative;
+      padding-bottom: 3px;
+    }
+
+    .section-label::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: var(--accent);
+      transition: width 0.25s ease;
+    }
+
+    summary.section-toggle:hover .section-label::after,
+    details.cv-section[open] > summary.section-toggle .section-label::after {
+      width: 100%;
+    }
+
+    .section-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-shrink: 0;
+      margin-left: 1rem;
+    }
+
+    .section-hint {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--accent);
+      opacity: 0;
+      transform: translateX(4px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .section-hint::before {
+      content: "Open";
+    }
+
+    details.cv-section[open] > summary.section-toggle .section-hint::before {
+      content: "Close";
+    }
+
+    summary.section-toggle:hover .section-hint {
+      opacity: 1;
+      transform: translateX(0);
+    }
+
+    .section-arrow {
+      color: var(--accent);
+      font-size: 1.15rem;
+      line-height: 1;
+      display: inline-block;
+      transition: transform 0.22s ease;
+    }
+
+    details.cv-section[open] > summary.section-toggle .section-arrow {
+      transform: rotate(90deg);
     }
 
     .section-content {
-      padding: 0.15rem 1.35rem 1.1rem 1.35rem;
+      padding: 0.25rem 1.35rem 1.1rem 1.35rem;
       border-top: 1px solid #f2efe9;
       font-size: 0.96rem;
     }
@@ -247,6 +300,10 @@
         flex-direction: column;
         text-align: center;
       }
+
+      .section-hint {
+        display: none;
+      }
     }
   </style>
 </head>
@@ -257,12 +314,12 @@
     <header class="profile-header">
       <img
         class="profile-photo"
-        src="/michelle-rahn-portrait.jpg"
+        src="images/michelle-rahn-portrait.jpg"
         alt="Portrait of Dr. Michelle Rahn, DMA"
       />
       <div class="profile-info">
         <h1>Dr. Michelle Rahn, DMA</h1>
-        <p class="profile-title">Senior Lecturer of Viola &bull; Central Washington University</p>
+        <p class="profile-title">Senior Lecturer of Viola (Kairos Endowed Position) &bull; Central Washington University</p>
         <p class="contact-details">
           Ellensburg, WA 98926<br />
           Email: <a href="mailto:michelleerahn@gmail.com">michelleerahn@gmail.com</a> &bull;
@@ -277,8 +334,14 @@
       <!-- About Me Section -->
       <details id="about-me" class="cv-section">
         <summary class="section-toggle">
-          <span>About Me</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">About Me</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <p>Currently, as Senior Lecturer of Viola at Central Washington University, I teach applied viola lessons, chamber music, orchestral excerpts, string literature, string methods and string pedagogy. My experience extends to developing and teaching string-related curricula, including World Music and Women in Music courses, and matches with my strong commitment to broadening musical understanding and skill development for diverse student populations. This interdisciplinary approach equips students with critical and comprehensive insights into music and prepares them for versatile careers.</p>
@@ -287,20 +350,43 @@
         </div>
       </details>
 
+      <!-- Prospective Students Section -->
+      <details id="prospective-students" class="cv-section">
+        <summary class="section-toggle">
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Prospective Students</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
+        </summary>
+        <div class="section-content">
+          <p>In my studio, I model repertoire, technical exercises, practice habits, and enthusiasm. The mirror is a frequent companion in my teaching and demonstrating. I take videos of my students playing, which we watch without sound in order to focus on the technical issues at hand. To encourage independent learning, my students learn new pieces on their own. After they play for me, I provide alternatives while we discuss things such as characters and colors, smoothness of phrasing, and how fingerings affect the bow. I want my students to understand the process behind the decision so they have the tools to make decisions for themselves.</p>
+        </div>
+      </details>
+
       <!-- Education Section -->
       <details id="education" class="cv-section">
         <summary class="section-toggle">
-          <span>Education</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Education</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
-            <li>Doctor of Musical Arts, Viola Performance – Boston University College of Fine Arts<br />
+            <li>Doctor of Musical Arts, Viola Performance – Boston University College of Fine Arts, Boston, MA<br />
               <em>Document: Paul Hindemith’s Der Schwanendreher: A Political Statement</em>
             </li>
-            <li>Performance Diploma, Viola Performance – Boston University</li>
-            <li>Master of Music, Viola Performance – Boston University</li>
-            <li>Bachelor of Music in Viola Performance – University of Oregon School of Music</li>
+            <li>Performance Diploma, Viola Performance – Boston University College of Fine Arts, Boston, MA</li>
+            <li>Master of Music, Viola Performance – Boston University College of Fine Arts, Boston, MA</li>
+            <li>Bachelor of Music in Viola Performance – University of Oregon School of Music, Eugene, OR</li>
           </ul>
         </div>
       </details>
@@ -308,26 +394,32 @@
       <!-- Collegiate Teaching Experience -->
       <details id="collegiate-teaching" class="cv-section">
         <summary class="section-toggle">
-          <span>Collegiate Teaching Experience</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Collegiate Teaching Experience</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
-          <h3>Central Washington University (2017–present)</h3>
+          <h3>Central Washington University – Ellensburg, WA (2017–present)</h3>
           <ul>
-            <li>Senior Lecturer of Viola, Kairos Endowed Position</li>
-            <li>Courses: Applied Viola/Violin Lessons, Chamber Music, Orchestral Excerpts, Strings Literature, Pedagogy, History of Chamber Music, Cross Cultural Perspectives, Women in Music (FYE)</li>
+            <li>Senior Lecturer of Viola, Kairos Endowed Position; Chamber Music Coordinator</li>
+            <li>Courses: Applied Viola Lessons, Applied Violin Lessons, Chamber Music Coaching and Coordinating, Orchestral Excerpts, Upper Strings Literature, Low Strings Literature, Upper Strings Methods, String Pedagogy, History of Chamber Music, Cross Cultural Perspectives (World Music), First Year Experience (Women in Music)</li>
           </ul>
-          <h3>University of Oregon (2015–2017)</h3>
+          <h3>University of Oregon – Eugene, OR (2015–2017)</h3>
           <ul>
-            <li>Instructor of Viola – Applied Lessons, Chamber Music, Orchestral Excerpts</li>
+            <li>Instructor of Viola – Applied Viola Lessons, Chamber Music, Orchestral Excerpts</li>
           </ul>
-          <h3>Chemeketa Community College (2017)</h3>
+          <h3>Chemeketa Community College – Salem, OR (2017)</h3>
           <ul>
-            <li>Instructor of Viola</li>
+            <li>Instructor of Viola – Applied Viola Lessons</li>
           </ul>
-          <h3>Guangxi Arts University – China (2016)</h3>
+          <h3>Guangxi Arts University – Nanning, China (2016)</h3>
           <ul>
-            <li>Guest Artist, Lecturer – Masterclasses, Clinics, History Lectures</li>
+            <li>Guest Artist, Lecturer – Viola Masterclass, Viola Set-up Clinic, History Lectures (Programmatic Music, Classical Rock-stars)</li>
           </ul>
         </div>
       </details>
@@ -335,44 +427,55 @@
       <!-- Additional Teaching Experience -->
       <details id="additional-teaching" class="cv-section">
         <summary class="section-toggle">
-          <span>Additional Teaching Experience</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Additional Teaching Experience</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
-            <li>Private Studio (1998–present)</li>
-            <li>Ellensburg Public Schools (2017–present)</li>
-            <li>Boston University Tanglewood Institute (2017)</li>
-            <li>Community Music Center – Portland, OR (2013–2017)</li>
-            <li>Various Youth Symphonies and Public Schools (2005–2017)</li>
+            <li>Private Studio (1998–present) – Applied Viola Lessons, Applied Violin Lessons, Music Theory Lessons, Chamber Music Coaching</li>
+            <li>Public Schools – Ellensburg, WA (2017–present) – Applied Violin and Viola Lessons, Sectional Coaching, Chamber Music Coaching</li>
+            <li>School for the Arts – Vancouver, WA (2021) – Sectional Coaching</li>
+            <li>Boston University Tanglewood Institute – Lenox, MA (2017) – Applied Viola Lessons, Chamber Music Coaching, History Lectures (Programmatic Music, Classical Rockstars)</li>
+            <li>Community Music Center – Portland, OR (2013–2017) – Applied Viola Lessons, Applied Violin Lessons, Chamber Music Coaching</li>
+            <li>Metropolitan Youth Symphony – Portland, OR (2015–2017) – Viola Sectional Coaching</li>
+            <li>Salem Youth Symphony – Salem, OR (2014–2017) – Violin Sectional Coaching, Viola Sectional Coaching</li>
+            <li>University of Oregon – Eugene, OR (2013) – Guest Lecturer, Instructor of Viola</li>
+            <li>Public Schools – Brookline, MA (2012–2013) – Applied Violin Lessons, Applied Viola Lessons</li>
+            <li>Public Schools Strings Program – Belmont, MA (2005–2013) – Substitute Teacher/Coach</li>
+            <li>Boston Youth Symphony Orchestra – Boston, MA (2005–2013) – Substitute Teacher/Coach</li>
+            <li>Boston University All-Campus Orchestra – Boston, MA (2005–2009) – Sectional Coaching</li>
           </ul>
-        </div>
-      </details>
-
-      <!-- Prospective Students Section -->
-      <details id="prospective-students" class="cv-section">
-        <summary class="section-toggle">
-          <span>Prospective Students</span>
-          <span class="chevron" aria-hidden="true"></span>
-        </summary>
-        <div class="section-content">
-          <p>In my studio, I model repertoire, technical exercises, practice habits, and enthusiasm. The mirror is a frequent companion in my teaching and demonstrating. I take videos of my students playing, which we watch without sound in order to focus on the technical issues at hand. To encourage independent learning, my students learn new pieces on their own. After they play for me, I provide alternatives while we discuss things such as characters and colors, smoothness of phrasing, and how fingerings affect the bow. I want my students to understand the process behind the decision so they have the tools to make decisions for themselves.</p>
         </div>
       </details>
 
       <!-- Concerto Performances -->
       <details id="concertos" class="cv-section">
         <summary class="section-toggle">
-          <span>Concerto Performances</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Concerto Performances</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
-            <li><strong>Bach:</strong> Brandenburg Concerto No. 6 (2023)</li>
-            <li><strong>Mozart:</strong> Sinfonia Concertante K. 364 (2022 &amp; 2009)</li>
-            <li><strong>Bartok:</strong> Viola Concerto (2020)</li>
-            <li><strong>Bruch:</strong> Romanze Op. 85 (2019)</li>
-            <li><strong>Smith:</strong> Separation Anxiety (Premiere, 2011)</li>
+            <li><strong>Nova:</strong> The Last Light (2026) – Nichole LaMartine, conductor; Central Washington University Chamber Choir, Ellensburg, WA</li>
+            <li><strong>Bartok:</strong> Viola Concerto Op. post. (2025) – Nikolas Caoile, conductor; Central Washington University Symphony Orchestra, Ellensburg, WA</li>
+            <li><strong>Bach:</strong> Brandenburg Concerto No. 6 BWV 1051 (2023) – Daniel Dona, viola; Nikolas Caoile, conductor; Central Washington University Chamber Orchestra, Ellensburg, WA</li>
+            <li><strong>Mozart:</strong> Sinfonia Concertante K. 364 (2022) – Carrie Rehkopf, violin; Nikolas Caoile, conductor; Central Washington University Symphony Orchestra, Ellensburg, WA</li>
+            <li><strong>Bartok:</strong> Viola Concerto Op. post. (2020) – Nikolas Caoile, conductor; Lake Union Civic Orchestra, Seattle, WA</li>
+            <li><strong>Bruch:</strong> Romanze Op. 85 (2019) – Bruce Walker, conductor; Yakima Youth Symphony, Yakima, WA</li>
+            <li><strong>Smith:</strong> Separation Anxiety for Viola and Orchestra (Premiere, 2011) – Zachary Bruno, conductor; Boston, MA</li>
+            <li><strong>Mozart:</strong> Sinfonia Concertante K. 364 (2009) – Heather Braun, violin; Taichi Fukumura, conductor; Boston Accompagnata, Boston, MA</li>
           </ul>
         </div>
       </details>
@@ -380,16 +483,22 @@
       <!-- Instrumental Study -->
       <details id="study" class="cv-section">
         <summary class="section-toggle">
-          <span>Primary Instrumental Study</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Primary Instrumental Study</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
-            <li>Prof. Ed Gazouleas – Boston Symphony Orchestra</li>
-            <li>Prof. Michelle LaCourse – Boston University</li>
-            <li>Prof. Steven Ansell – Boston Symphony Orchestra</li>
-            <li>Dr. Leslie Straka – University of Oregon</li>
-            <li>Additional: Peter Zazofsky, Bayla Keyes, Fritz Gearhart</li>
+            <li>Professor Ed Gazouleas – Lecturer of Viola, Boston University; Boston Symphony Orchestra</li>
+            <li>Professor Michelle LaCourse – Associate Professor of Viola, Boston University</li>
+            <li>Professor Steven Ansell – Professor of Viola, Boston University; Boston Symphony Orchestra</li>
+            <li>Dr. Leslie Straka – Professor of Viola, University of Oregon</li>
+            <li>Additional Instruction: Peter Zazofsky (Boston University), Bayla Keyes (Boston University), Fritz Gearhart (University of Oregon)</li>
           </ul>
         </div>
       </details>
@@ -397,8 +506,14 @@
       <!-- Festivals -->
       <details id="festivals" class="cv-section">
         <summary class="section-toggle">
-          <span>Festivals</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Festivals</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
@@ -407,11 +522,7 @@
               Creator, Director, Performer – Ellensburg, WA
             </li>
             <li>
-              <strong>CWU Summer Literacy for Youth in Music (SLYM)</strong> (2023 – present)<br />
-              Co-Director, Performer, Chamber Music, World Music – Ellensburg, WA
-            </li>
-            <li>
-              <strong>CWU New Music Festival</strong> (2023 – present)<br />
+              <strong>CWU New Music Festival</strong> (2023–present)<br />
               Solo Recitalist, Chamber Recitalist – Ellensburg, WA
             </li>
             <li>
@@ -473,28 +584,38 @@
       <!-- Master Class Presentations -->
       <details id="masterclass" class="cv-section">
         <summary class="section-toggle">
-          <span>Master Class Presentations</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Master Class Presentations</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
-            <li>Evergreen Music Festival - Ellensburg, WA – 2024</li>
-            <li>Redmond High School - Redmond, WA – 2024</li>
-            <li>Evergreen Music Festival - Ellensburg, WA – 2023</li>
-            <li>Newport High School - Ellensburg, WA – 2022</li>
-            <li>Interlake High School - Leavenworth, WA – 2022</li>
-            <li>Northern Arizona University - Virtual – 2021</li>
+            <li>Newport High School – Ellensburg, WA – 2025</li>
+            <li>Tyee Middle School – Ellensburg, WA – 2025</li>
+            <li>Interlake High School – Ellensburg, WA – 2025</li>
+            <li>Evergreen Music Festival – Ellensburg, WA – 2025</li>
+            <li>Evergreen Music Festival – Ellensburg, WA – 2024</li>
+            <li>Redmond High School – Redmond, WA – 2024</li>
+            <li>Evergreen Music Festival – Ellensburg, WA – 2023</li>
+            <li>Newport High School – Ellensburg, WA – 2022</li>
+            <li>Interlake High School – Leavenworth, WA – 2022</li>
+            <li>Northern Arizona University – Virtual – 2021</li>
             <li>Yakima Youth Symphony (virtual) – 2020</li>
-            <li>Newport High School - Ellensburg, WA – 2019</li>
-            <li>Evergreen Music Festival - Ellensburg, WA – 2019</li>
-            <li>Evergreen Music Festival - Ellensburg, WA – 2018</li>
+            <li>Newport High School – Ellensburg, WA – 2019</li>
+            <li>Evergreen Music Festival – Ellensburg, WA – 2019</li>
+            <li>Evergreen Music Festival – Ellensburg, WA – 2018</li>
             <li>Guangxi Arts University – Nanning, China – 2016</li>
             <li>Community Music Institute – Eugene, OR – 2016</li>
             <li>Metropolitan Youth Symphony – Portland, OR – 2016</li>
             <li>Youth and Muse Music Festival – Boston, MA – 2015</li>
             <li>Youth and Muse Music Festival – Boston, MA – 2014</li>
             <li>Youth and Muse Music Festival – Boston, MA – 2013</li>
-            <li>University of Oregon - Eugene, OR – 2013</li>
+            <li>University of Oregon – Eugene, OR – 2013</li>
             <li>International Chamber Music Course – Positano, Italy – 2011</li>
           </ul>
         </div>
@@ -503,11 +624,24 @@
       <!-- Adjudication -->
       <details id="adjudication" class="cv-section">
         <summary class="section-toggle">
-          <span>Adjudication</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Adjudication</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
+            <li>Columbia Basin Music Educators Association Middle School Large Group Festival – Richland, WA (2026)</li>
+            <li>Columbia Basin District Solo and Ensemble Competition – Pasco, WA (2026)</li>
+            <li>Yakima Valley District Solo and Ensemble Competition – Yakima, WA (2026)</li>
+            <li>Women’s Century Club Competition (2025)</li>
+            <li>Columbia Basin Music Educators Association Middle School Large Group Festival – Richland, WA (2025)</li>
+            <li>Columbia Basin District Solo and Ensemble Competition – Pasco, WA (2025)</li>
+            <li>Yakima Valley District Solo and Ensemble Competition – Yakima, WA (2025)</li>
             <li>Columbia Basin Music Educators Association Middle School Large Group Festival – Richland, WA (2024)</li>
             <li>Columbia Basin District Solo and Ensemble Competition – Pasco, WA (2024)</li>
             <li>Yakima Valley District Solo and Ensemble Competition – Yakima, WA (2024)</li>
@@ -527,11 +661,18 @@
       <!-- Orchestral Experience -->
       <details id="orchestral" class="cv-section">
         <summary class="section-toggle">
-          <span>Orchestral Experience</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Orchestral Experience</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
+            <li>Grand Kiev Ballet – Seattle, WA (2025) – Viola Principal</li>
             <li>Eugene Opera Orchestra – Eugene, OR (2013–2017) – Section Viola</li>
             <li>Orchestra Next – Eugene, OR (2014–2017) – Section Viola</li>
             <li>Corvallis Repertory Singers – Corvallis, OR (2014–2017) – Section/Principal Viola</li>
@@ -555,19 +696,31 @@
       <!-- Administrative Experience -->
       <details id="admin" class="cv-section">
         <summary class="section-toggle">
-          <span>Administrative Experience</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Administrative Experience</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
             <li>
-              <strong>CWU United Faculty of Central – Ellensburg, WA (2024–present)</strong>
+              <strong>Central Washington University – Ellensburg, WA (2025–present)</strong>
               <ul>
-                <li>NTT Faculty Newsletter Creator/Advisor</li>
-                <li>Interview faculty and staff on Non-Tenure Track experiences</li>
-                <li>Write quarterly articles in the union newsletter</li>
-                <li>Advise the bargaining team on Non-Tenure Track issues</li>
-                <li>Review the CBA</li>
+                <li>Chamber Music Coordinator</li>
+                <li>Registration process creation</li>
+                <li>Website content creation</li>
+                <li>Group formation</li>
+                <li>Repertoire assignment</li>
+                <li>Coaching assignment</li>
+                <li>Facility organization</li>
+                <li>Masterclass organization</li>
+                <li>Performance organization</li>
+                <li>Community Engagement</li>
+                <li>Recruitment of instrumental, vocal and non-major students</li>
               </ul>
             </li>
             <li>
@@ -599,6 +752,17 @@
               </ul>
             </li>
             <li>
+              <strong>CWU United Faculty of Central – Ellensburg, WA (2024–2025)</strong>
+              <ul>
+                <li>NTT Faculty Newsletter Creator/Advisor</li>
+                <li>Non-Tenure Track interviewing</li>
+                <li>Quarterly article writing</li>
+                <li>Quarterly article editing</li>
+                <li>Bargaining team advising</li>
+                <li>CBA review</li>
+              </ul>
+            </li>
+            <li>
               <strong>Central Washington University – Ellensburg, WA (2022)</strong>
               <ul>
                 <li>String Area Coordinator (sabbatical coverage)</li>
@@ -614,7 +778,11 @@
               <strong>Boston University – Boston, MA (2009–2012)</strong>
               <ul>
                 <li>String Department Assistant</li>
-                <li>Organized auditions, juries, competitions, recital permissions, and concerts</li>
+                <li>Audition organization and proctoring</li>
+                <li>Jury organization and proctoring</li>
+                <li>Competition organization and proctoring</li>
+                <li>Recital permission scheduling</li>
+                <li>Department concert organizing</li>
                 <li>Liaison between faculty and students</li>
               </ul>
             </li>
@@ -622,18 +790,19 @@
               <strong>Boston University – Boston, MA (2006–2007)</strong>
               <ul>
                 <li>Orchestra Librarian</li>
-                <li>Added bowings and rehearsal markings to string parts</li>
-                <li>Collected parts</li>
+                <li>Sheet music marking</li>
+                <li>Part collection</li>
               </ul>
             </li>
             <li>
               <strong>University of Oregon – Eugene, OR (2001–2004)</strong>
               <ul>
                 <li>Orchestra Librarian</li>
-                <li>Added bowings and rehearsal markings to parts</li>
-                <li>Maintained the orchestra library and its catalog</li>
-                <li>Prepared parts and scores</li>
-                <li>Distributed and collected parts</li>
+                <li>Mentorship</li>
+                <li>Sheet music marking</li>
+                <li>Orchestra library and catalog maintenance</li>
+                <li>Part and score preparation</li>
+                <li>Part distribution and collection</li>
               </ul>
             </li>
           </ul>
@@ -643,16 +812,17 @@
       <!-- Awards and Honors -->
       <details id="awards" class="cv-section">
         <summary class="section-toggle">
-          <span>Awards and Honors</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Awards and Honors</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
-            <li>
-              <strong>McNair Mentor</strong> (2021–2023)<br />
-              McNair Scholars Program<br />
-              Andrea Hernandez – “Experiences of Autistic Musicians in Large University Ensembles”
-            </li>
             <li>
               <strong>Merit-based Scholarship</strong> (2009–2012)<br />
               Boston University Doctorate of Musical Arts Program
@@ -682,11 +852,18 @@
       <!-- Notable Student Accomplishments -->
       <details id="notable" class="cv-section">
         <summary class="section-toggle">
-          <span>Notable Student Accomplishments</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Notable Student Accomplishments</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
+            <li>University of Oregon – MM program, quartet assistantship (2025)</li>
             <li>Boston University – DMA program, teaching assistantship (2024)</li>
             <li>University of Washington – DMA program, teaching assistantship (2024)</li>
             <li>Las Vegas Symphony – Viola section seat (2024)</li>
@@ -711,20 +888,33 @@
       <!-- Professional Certifications, Memberships, Conferences and Trainings -->
       <details id="certs" class="cv-section">
         <summary class="section-toggle">
-          <span>Professional Certifications, Memberships, Conferences and Trainings</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Professional Certifications, Memberships, Conferences and Trainings</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul>
+            <li>CMS National Conference – Spokane, WA (2025) – Performance of <em>Mul Jil</em> by Jiyoung Kim, Dahm Huh, Viola</li>
+            <li>WMTNA – Longview, WA (2025) – Presentation: <em>Finding Comfort on a Chinstrument</em></li>
             <li>ASTA National Conference – Orlando, FL (2023)</li>
             <li>RL Ray Viola Week – Improvisation with Melia Watras (2022)</li>
             <li>OR-ASTA Workshop and Training with Simon Fischer (2019)</li>
+            <li>College Music Society (2025–present)
+              <ul>
+                <li>Member</li>
+              </ul>
+            </li>
             <li>American String Teachers Association (2002–present)
               <ul>
                 <li>Member</li>
               </ul>
             </li>
-            <li>Washington MTNA (2019)
+            <li>Music Teachers National Association (2019, 2024–present)
               <ul>
                 <li>Member</li>
               </ul>
@@ -744,11 +934,54 @@
       <!-- Notable Solo and Chamber Music Performances -->
       <details id="solo" class="cv-section">
         <summary class="section-toggle">
-          <span>Notable Solo and Chamber Music Performances</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Notable Solo and Chamber Music Performances</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <ul class="performance-list">
+            <li>
+              <span class="date">October 2025</span>
+              <div class="piece">2 Pieces for Viola and Piano by Frank Bridge</div>
+              <div class="collaborators">Giyong Ahn, piano</div>
+              <div class="event">CWU Viola Day</div>
+              <div class="venue">Ellensburg, WA</div>
+            </li>
+            <li>
+              <span class="date">October 2025</span>
+              <div class="piece">here, now by Leah Mullen</div>
+              <div class="collaborators">Tim Hagen, flute; Josephine Wells, clarinet; Jeff Snedecker, horn; David McElmore, tuba</div>
+              <div class="event">CWU New Music Festival</div>
+              <div class="venue">Ellensburg, WA</div>
+            </li>
+            <li>
+              <span class="date">August 2025</span>
+              <div class="piece">2 Pieces for Viola and Piano by Frank Bridge</div>
+              <div class="piece">Piano Quintet by Johannes Brahms</div>
+              <div class="collaborators">Stephen Beus, piano; Carrie Rehkopf, violin; Michelle Vaughn, violin; John Michel, cello</div>
+              <div class="event">Icicle Creek Chamber Music Series</div>
+              <div class="venue">Leavenworth, WA</div>
+            </li>
+            <li>
+              <span class="date">July 2025</span>
+              <div class="piece">2 Pieces for Viola and Piano by Frank Bridge</div>
+              <div class="collaborators">Amy Boehrs, piano</div>
+              <div class="event">Evergreen Music Festival</div>
+              <div class="venue">Ellensburg, WA</div>
+            </li>
+            <li>
+              <span class="date">July 2025</span>
+              <div class="piece">Exodus by Randy Hathaway (professional recording)</div>
+            </li>
+            <li>
+              <span class="date">December 2024</span>
+              <div class="piece">Valley Whispers by Catherine Likhuta</div>
+            </li>
             <li>
               <span class="date">October 2024</span>
               <div class="piece">Come with me, from Lebanon by Sami Seif</div>
@@ -1172,6 +1405,99 @@
               <div class="collaborators">Tido Semmler, piano</div>
               <div class="venue">Positano, Italy</div>
             </li>
+            <li>
+              <span class="date">June 2008</span>
+              <div class="piece">Quartet in G Major K. 387 by W.A. Mozart</div>
+              <div class="collaborators">Rachel Smith and Robin Alfieri, violin; Emily Greget, cello</div>
+              <div class="event">National Orchestral Institute</div>
+              <div class="venue">College Park, Maryland</div>
+            </li>
+            <li>
+              <span class="date">May 2008</span>
+              <div class="piece">Suite Hebraique by Ernest Bloch</div>
+              <div class="event">Karen Tuttle Coordination Workshop</div>
+              <div class="venue">Cleveland, Ohio</div>
+            </li>
+            <li>
+              <span class="date">April 2008</span>
+              <div class="piece">Unsent Domestic Letters by Jacob Mashak (Commissioned Premiere)</div>
+              <div class="collaborators">John Malkovich, speaker; Elizabeth Goodman, oboe; Molly Wood, piano</div>
+              <div class="venue">Boston, MA</div>
+            </li>
+            <li>
+              <span class="date">April 2008</span>
+              <div class="piece">Two Etudes for Scordatura String Quartet by Igor Iwanek (Premiere)</div>
+              <div class="collaborators">Chen Lin, viola; Masanori Taniguchi, Su-Hsien Hsu, cellos</div>
+              <div class="venue">Boston, MA</div>
+            </li>
+            <li>
+              <span class="date">December 2007</span>
+              <div class="piece">Infanta Marina Op. 83 by Vincent Persichetti</div>
+              <div class="piece">Sonata Op. 147 by Dmitri Shostakovich</div>
+              <div class="piece">Sonata Op. 11 No. 4 by Paul Hindemith</div>
+              <div class="collaborators">Jin-Hye Lee, piano</div>
+              <div class="venue">Boston, MA</div>
+            </li>
+            <li>
+              <span class="date">November 2006</span>
+              <div class="piece">Sonata (1919) by Rebecca Clarke</div>
+              <div class="piece">Suite No. 4 in E flat BWV 1010 by J.S. Bach</div>
+              <div class="piece">Le Grand Tango by Astor Piazzolla</div>
+              <div class="collaborators">Ayako Yoda, piano</div>
+              <div class="venue">Boston, MA</div>
+            </li>
+            <li>
+              <span class="date">April 2006</span>
+              <div class="piece">Two Rhapsodies for Oboe, Viola and Piano by Charles Loeffler</div>
+              <div class="piece">Märchenbilder Op. 113 by Robert Schumann</div>
+              <div class="piece">Concerto for Viola by William Walton</div>
+              <div class="collaborators">Keun Yung Sun and Hsin-yi Huang, piano; Jennifer Feldman, oboe</div>
+              <div class="venue">Boston, MA</div>
+            </li>
+            <li>
+              <span class="date">May 2005</span>
+              <div class="piece">Sonata in F minor by Johannes Brahms</div>
+              <div class="piece">Duet for Clarinet and Viola by Rebecca Clarke</div>
+              <div class="collaborators">Camilla Carter, piano; Laura Woodruff, clarinet</div>
+              <div class="venue">Eugene, OR</div>
+            </li>
+            <li>
+              <span class="date">May 2004</span>
+              <div class="piece">Sonata in A min. "Arpeggione" by Franz Schubert</div>
+              <div class="piece">Two Songs for Contralto, Viola and Piano Op. 91 by Johannes Brahms</div>
+              <div class="piece">Suite (1919) by Ernest Bloch</div>
+              <div class="collaborators">Emily Pidcock, voice; Kay Hanna, Natalie Fortin, Lynn Kane, piano</div>
+              <div class="venue">Eugene, OR</div>
+            </li>
+            <li>
+              <span class="date">May 2003</span>
+              <div class="piece">Romanze Op. 85 by Max Bruch</div>
+              <div class="piece">Suite No. 2 in D min. BWV 1008 by J.S. Bach</div>
+              <div class="piece">Sonata No. 1 by Darius Milhaud</div>
+              <div class="collaborators">Lynn Kane, Pauline Bjorem, piano</div>
+              <div class="venue">Eugene, OR</div>
+            </li>
+          </ul>
+        </div>
+      </details>
+
+      <!-- Mentorship & Capstone Advising Section -->
+      <details id="mentorship" class="cv-section">
+        <summary class="section-toggle">
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Mentorship &amp; Capstone Advising</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
+        </summary>
+        <div class="section-content">
+          <ul>
+            <li><strong>CWU Douglas Honors College Capstone Project – Mentor</strong> (2025–2026): Jordan Taylor – “The String Teacher's Guide to Joint Hypermobility”</li>
+            <li><strong>McNair Scholars Program – Mentor</strong> (2021–2023): Andrea Hernandez – “Experiences of Autistic Musicians in Large University Ensembles”</li>
+            <li><strong>CWU Capstone Project – Mentor</strong> (2018): Auburn Wren – “Location-based music generation app”</li>
           </ul>
         </div>
       </details>
@@ -1179,8 +1505,14 @@
       <!-- YouTube / Media Section -->
       <details id="media" class="cv-section">
         <summary class="section-toggle">
-          <span>Media</span>
-          <span class="chevron" aria-hidden="true"></span>
+          <span class="section-left">
+            <span class="section-diamond" aria-hidden="true">&#9670;</span>
+            <span class="section-label">Media</span>
+          </span>
+          <span class="section-right" aria-hidden="true">
+            <span class="section-hint"></span>
+            <span class="section-arrow">&#8250;</span>
+          </span>
         </summary>
         <div class="section-content">
           <p>Watch select performances and lectures by Dr. Michelle Rahn:</p>
